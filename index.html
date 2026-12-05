@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<title>Soweto Supermarket | Order Online</title>
+<style>
+:root{--green:#14532d;--green2:#166534;--gold:#f4c542;--ink:#17211b;--muted:#65736a;--bg:#f5f7f4;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#14532d,#166534);color:white;padding:22px 16px 26px}
+.wrap{max-width:980px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;font-size:22px;letter-spacing:.3px}.tag{color:#e7f5e9;font-size:13px;margin-top:5px}
+.pill{background:var(--gold);color:#23351f;padding:8px 11px;border-radius:999px;font-weight:700;font-size:12px}
+.hero{padding:25px 0 4px}.hero h1{font-size:29px;margin:0 0 8px}.hero p{margin:0;color:#e7f5e9;line-height:1.5}
+main{padding:18px 14px 42px}.notice{background:#fff8df;border:1px solid #f1d77d;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45;margin-bottom:18px}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.tools input,.tools select{padding:12px;border:1px solid #d6ded7;border-radius:10px;background:white;font-size:14px;min-width:0}.tools input{flex:1}
+h2{font-size:19px;margin:20px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}
+.item{background:white;border:1px solid #e1e8e1;border-radius:14px;padding:13px;display:flex;flex-direction:column;min-height:174px}
+.emoji{font-size:30px;margin-bottom:9px}.item h3{font-size:15px;margin:0 0 6px}.item p{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.4}
+.price{font-size:12px;color:#8a5a00;font-weight:700;margin-top:auto;padding-bottom:9px}
+.item button,.primary{border:0;background:var(--green2);color:white;border-radius:9px;padding:10px;font-weight:700;cursor:pointer}
+.item button:active,.primary:active{opacity:.8}
+.cart{background:white;border:1px solid #dfe7df;border-radius:15px;padding:15px;margin-top:22px}
+.cartline{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #edf0ed;font-size:14px}
+.qty button{border:1px solid #ccd8cd;background:#f5f8f5;border-radius:7px;padding:3px 9px;margin:0 3px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.formgrid input,.formgrid textarea{width:100%;padding:12px;border:1px solid #d6ded7;border-radius:9px;font-size:14px}
+.formgrid textarea{grid-column:1/-1;min-height:72px}
+.primary{width:100%;padding:14px;margin-top:12px;font-size:15px}
+.small{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}
+footer{text-align:center;color:#647267;font-size:12px;padding:22px}
+@media(max-width:520px){.hero h1{font-size:25px}.formgrid{grid-template-columns:1fr}.formgrid textarea{grid-column:auto}.pill{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><div><div class="brand">🛒 SOWETO SUPERMARKET</div><div class="tag">Kinshasa Road, Ngara · Nairobi</div></div><div class="pill">HOME DELIVERY</div></div>
+  <div class="hero"><h1>Your shopping, made easier.</h1><p>Browse everyday essentials and send your order to our team on WhatsApp.</p></div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="notice"><strong>Ordering preview:</strong> Product prices are being confirmed by the supermarket. The team will confirm availability, final prices, delivery fee and payment arrangements before processing your order.</div>
+ <div class="tools">
+  <input id="search" type="search" placeholder="Search products…" oninput="render()">
+  <select id="category" onchange="render()"><option value="All">All categories</option><option>Food & Pantry</option><option>Drinks & Dairy</option><option>Home Care</option><option>Personal Care</option></select>
+ </div>
+ <h2>Shop products</h2>
+ <div class="grid" id="products"></div>
+ <section class="cart">
+  <h2 style="margin-top:0">Your basket <span id="count" style="color:#65736a;font-size:13px"></span></h2>
+  <div id="basket"><p class="small">Your basket is empty. Add products to begin.</p></div>
+  <div class="formgrid">
+   <input id="customer" placeholder="Your full name" autocomplete="name">
+   <input id="phone" placeholder="Your phone number" inputmode="tel" autocomplete="tel">
+   <textarea id="address" placeholder="Delivery address / landmark in Nairobi"></textarea>
+   <textarea id="notes" placeholder="Extra instructions (optional)"></textarea>
+  </div>
+  <button class="primary" onclick="sendOrder()">Send order on WhatsApp</button>
+  <p class="small">Sending an order does not mean it is confirmed. Soweto Supermarket must confirm stock, prices, delivery charges and payment details with you.</p>
+ </section>
+</main>
+<footer>© Soweto Supermarket Online · Demo catalogue — prices to be confirmed by the store</footer>
+<script>
+const products = [
+ {id:1,n:"Maize flour",c:"Food & Pantry",e:"🌽",d:"Everyday kitchen staple"},
+ {id:2,n:"Wheat flour",c:"Food & Pantry",e:"🌾",d:"For chapati, mandazi and baking"},
+ {id:3,n:"Rice",c:"Food & Pantry",e:"🍚",d:"Pantry essential"},
+ {id:4,n:"Cooking oil",c:"Food & Pantry",e:"🫗",d:"Cooking essential"},
+ {id:5,n:"Sugar",c:"Food & Pantry",e:"🧂",d:"Tea and baking"},
+ {id:6,n:"Tea leaves",c:"Food & Pantry",e:"🍵",d:"For your daily cup"},
+ {id:7,n:"Bread",c:"Food & Pantry",e:"🍞",d:"Breakfast favourite"},
+ {id:8,n:"Milk",c:"Drinks & Dairy",e:"🥛",d:"Dairy product"},
+ {id:9,n:"Bottled water",c:"Drinks & Dairy",e:"💧",d:"Drinking water"},
+ {id:10,n:"Soft drinks",c:"Drinks & Dairy",e:"🥤",d:"Assorted beverages"},
+ {id:11,n:"Washing powder",c:"Home Care",e:"🧺",d:"Laundry care"},
+ {id:12,n:"Dishwashing liquid",c:"Home Care",e:"🧽",d:"Kitchen cleaning"},
+ {id:13,n:"Toilet tissue",c:"Home Care",e:"🧻",d:"Household essential"},
+ {id:14,n:"Bathing soap",c:"Personal Care",e:"🧼",d:"Daily personal care"},
+ {id:15,n:"Toothpaste",c:"Personal Care",e:"🪥",d:"Oral care"},
+ {id:16,n:"Body lotion",c:"Personal Care",e:"🧴",d:"Skin care"}
+];
+let cart={};
+function render(){
+ const q=document.getElementById('search').value.toLowerCase(), c=document.getElementById('category').value;
+ const list=products.filter(p=>(c==='All'||p.c===c)&&(p.n.toLowerCase().includes(q)||p.d.toLowerCase().includes(q)));
+ document.getElementById('products').innerHTML=list.map(p=>`<article class="item"><div class="emoji">${p.e}</div><h3>${p.n}</h3><p>${p.d}</p><div class="price">Price confirmed by store</div><button onclick="add(${p.id})">Add to basket</button></article>`).join('')||'<p>No matching products.</p>';
+ showCart();
+}
+function add(id){cart[id]=(cart[id]||0)+1;showCart()}
+function change(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];showCart()}
+function showCart(){
+ const ids=Object.keys(cart), total=ids.reduce((s,id)=>s+cart[id],0);
+ document.getElementById('count').textContent=total?`(${total} items)`:'';
+ document.getElementById('basket').innerHTML=ids.length?ids.map(id=>{let p=products.find(x=>x.id==id);return `<div class="cartline"><span>${p.e} ${p.n}</span><span class="qty"><button onclick="change(${id},-1)">−</button>${cart[id]}<button onclick="change(${id},1)">+</button></span></div>`}).join(''):'<p class="small">Your basket is empty. Add products to begin.</p>';
+}
+function sendOrder(){
+ const ids=Object.keys(cart);if(!ids.length){alert('Please add at least one product.');return}
+ const name=document.getElementById('customer').value.trim(), phone=document.getElementById('phone').value.trim(), address=document.getElementById('address').value.trim(), notes=document.getElementById('notes').value.trim();
+ if(!name||!phone||!address){alert('Please enter your name, phone number and delivery address.');return}
+ let lines=ids.map(id=>{let p=products.find(x=>x.id==id);return `• ${p.n} x ${cart[id]}`}).join('\n');
+ let msg=`SOWETO SUPERMARKET ONLINE ORDER\n\nCustomer: ${name}\nPhone: ${phone}\nDelivery address: ${address}\n\nItems:\n${lines}\n\nExtra instructions: ${notes||'None'}\n\nPlease confirm availability, prices, delivery fee and payment method.`;
+ window.open('https://wa.me/254114778823?text='+encodeURIComponent(msg),'_blank');
+}
+render();
+</script>
+</body>
+</html>
